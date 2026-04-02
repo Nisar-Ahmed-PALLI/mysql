@@ -1,0 +1,64 @@
+<!-- @format -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>all user data</title>
+    <style>
+      table,
+      th,
+      td {
+        border: 1px solid rgb(73, 179, 16);
+      }
+      #del{
+          background-color: red;
+          color: wheat;
+      }
+     #edi{
+          background-color: yellowgreen;
+          color: brown
+     }
+     #NEW{
+          background-color: orange;
+     }
+    </style>
+  </head>
+  <body>
+    <table>
+      <tr>
+        <th>ID</th>
+        <th>EMAIL</th>
+        <th>USERNAME</th>
+        
+        
+      </tr>
+        <%for(user of users){ %>
+     <tr>
+          <td><%= user.id %></td>
+          <td><%= user.email %></td>
+          <td><%= user.username %></td>
+          <td>
+               <form method="get" action="/user/<%= user.id %>/edit">
+                    <button id="edi">Edit username</button>
+               </form>
+
+          </td>
+          <td>
+               <form method="post" action="/user/<%= user.id %>/delete/?_method=delete">
+                    <button id="del">delete</button>
+               </form>
+
+          </td>
+          <td>
+               <form method="get" action="/user/<%= user.id %>/add">
+                    <button id="NEW">Add new info</button>
+               </form>
+
+          </td>
+     </tr>
+<%}%>
+    </table>
+  </body>
+</html>
